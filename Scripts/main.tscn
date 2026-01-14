@@ -1,0 +1,213 @@
+[gd_scene load_steps=7 format=3 uid="uid://b8losxqorirl6"]
+
+[ext_resource type="Script" uid="uid://b2r3fyg1ecpli" path="res://main.gd" id="1_m8x5s"]
+[ext_resource type="Theme" uid="uid://b6msbs70nehqy" path="res://Tema_principal.tres" id="1_nhyy2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nhyy2"]
+bg_color = Color(0.9254902, 0.72156864, 0.64705884, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ny2p8"]
+bg_color = Color(0.89411765, 0.6039216, 0.6901961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oglk7"]
+bg_color = Color(0.9254902, 0.8117647, 0.7647059, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8bkqw"]
+bg_color = Color(0.9254902, 0.8117647, 0.7647059, 1)
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_nhyy2")
+script = ExtResource("1_m8x5s")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9254902, 0.8117647, 0.7647059, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="LabelGold" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5647059, 0.29803923, 0.46666667, 1)
+theme_override_font_sizes/font_size = 32
+text = "Ouro: 0"
+
+[node name="DopamineBar" type="ProgressBar" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_nhyy2")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ny2p8")
+value = 50.0
+show_percentage = false
+
+[node name="TimerLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5647059, 0.29803923, 0.46666667, 1)
+theme_override_font_sizes/font_size = 64
+text = "00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TaskContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+theme_override_constants/separation = 20
+
+[node name="BtnNovaTarefa" type="Button" parent="MarginContainer/VBoxContainer"]
+modulate = Color(0.9254902, 0.72156864, 0.64705884, 1)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "ADICIONAR TAREFA"
+
+[node name="BtnShop" type="Button" parent="MarginContainer/VBoxContainer"]
+modulate = Color(0.9254902, 0.72156864, 0.64705884, 1)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "LOJA DE RECOMPENSAS"
+
+[node name="ShopLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Panel" type="Panel" parent="ShopLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_nhyy2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_oglk7")
+
+[node name="MarginContainer" type="MarginContainer" parent="ShopLayer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ShopLayer/Panel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="ShopLayer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "RECOMENSAS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ShopLayer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ShopItemsContainer" type="VBoxContainer" parent="ShopLayer/Panel/MarginContainer/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="BtnFechar" type="Button" parent="ShopLayer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "VOLTAR"
+
+[node name="CreateLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Panel" type="Panel" parent="CreateLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_nhyy2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_8bkqw")
+
+[node name="MarginContainer" type="MarginContainer" parent="CreateLayer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CreateLayer/Panel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Label" type="Label" parent="CreateLayer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "NOVA TAREFA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InputName" type="LineEdit" parent="CreateLayer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="InputTipo" type="OptionButton" parent="CreateLayer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="CreateLayer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Minutos/Ouro"
+
+[node name="InputValue" type="SpinBox" parent="CreateLayer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="InputCooldown" type="SpinBox" parent="CreateLayer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CreateLayer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="BtnSalvar" type="Button" parent="CreateLayer/Panel/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "SALVAR TAREFA"
+
+[node name="BtnCancelar" type="Button" parent="CreateLayer/Panel/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "CANCELAR TAREFA"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/BtnNovaTarefa" to="." method="open_shop"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/BtnNovaTarefa" to="." method="open_creator"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/BtnShop" to="." method="open_shop"]
+[connection signal="pressed" from="ShopLayer/Panel/MarginContainer/VBoxContainer/BtnFechar" to="." method="close_shop"]
+[connection signal="pressed" from="CreateLayer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnSalvar" to="." method="_on_btn_salvar_tarefa_pressed"]
+[connection signal="pressed" from="CreateLayer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCancelar" to="." method="close_creator"]
