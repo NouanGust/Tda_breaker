@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Building_data" load_steps=5 format=3 uid="uid://b8t280caldokt"]
+
+[ext_resource type="Script" uid="uid://c84bfnc7pdd8w" path="res://Scripts/building_data.gd" id="1_7dki2"]
+[ext_resource type="PackedScene" uid="uid://b22s20vlqnsml" path="res://Scenes/building.tscn" id="1_ndtrj"]
+[ext_resource type="Texture2D" uid="uid://df3l1at2coiry" path="res://Assets/Buildings/Huts.png" id="2_vxl2s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndtrj"]
+atlas = ExtResource("2_vxl2s")
+region = Rect2(16, -0.07093763, 16, 16.165997)
+
+[resource]
+script = ExtResource("1_7dki2")
+nome = "Casa básica"
+textura = SubResource("AtlasTexture_ndtrj")
+custo_ouro = 50
+prefab = ExtResource("1_ndtrj")
+metadata/_custom_type_script = "uid://c84bfnc7pdd8w"

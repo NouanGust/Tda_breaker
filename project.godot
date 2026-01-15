@@ -14,6 +14,10 @@ config/name="Tda_breaker"
 config/features=PackedStringArray("4.5", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameManager="*res://Scripts/game_manager.gd"
+
 [display]
 
 window/size/viewport_width=720

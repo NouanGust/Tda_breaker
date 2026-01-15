@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://b8losxqorirl6"]
 
-[ext_resource type="Script" uid="uid://b2r3fyg1ecpli" path="res://main.gd" id="1_m8x5s"]
+[ext_resource type="Script" uid="uid://b2r3fyg1ecpli" path="res://Scripts/main.gd" id="1_m8x5s"]
 [ext_resource type="Theme" uid="uid://b6msbs70nehqy" path="res://Tema_principal.tres" id="1_nhyy2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nhyy2"]
